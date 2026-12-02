@@ -1,9 +1,12 @@
+import re
+
 from playwright.sync_api import Locator, Page, expect
 
 
 class CheckoutPage:
     """Page Object for the SauceDemo checkout flow."""
 
+    CART_URL = "https://www.saucedemo.com/cart.html"
     CHECKOUT_STEP_ONE_URL = "https://www.saucedemo.com/checkout-step-one.html"
     CHECKOUT_STEP_TWO_URL = "https://www.saucedemo.com/checkout-step-two.html"
     CHECKOUT_COMPLETE_URL = "https://www.saucedemo.com/checkout-complete.html"
@@ -24,6 +27,7 @@ class CheckoutPage:
         self.last_name_input = page.locator('[data-test="lastName"]')
         self.postal_code_input = page.locator('[data-test="postalCode"]')
         self.error_message = page.locator('[data-test="error"]')
+        self.error_button = page.locator('[data-test="error-button"]')
 
         # Checkout overview
         self.title = page.locator('[data-test="title"]')
@@ -31,6 +35,7 @@ class CheckoutPage:
         self.cart_items = page.locator(".cart_item")
         self.product_names = page.locator('[data-test="inventory-item-name"]')
         self.product_prices = page.locator('[data-test="inventory-item-price"]')
+        self.product_quantities = page.locator('[data-test="item-quantity"]')
         self.subtotal = page.locator('[data-test="subtotal-label"]')
         self.tax = page.locator('[data-test="tax-label"]')
         self.total = page.locator('[data-test="total-label"]')
