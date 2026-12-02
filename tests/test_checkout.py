@@ -51,7 +51,7 @@ def test_checkout_required_field_validation(
     )
     checkout_page.submit_checkout_information()
 
-    expect(checkout_page.error_message).to_have_text(expected_error)
+    assert checkout_page.get_checkout_error() == expected_error
     expect(checkout_page.page).to_have_url(
         CheckoutPage.CHECKOUT_STEP_ONE_URL
     )
