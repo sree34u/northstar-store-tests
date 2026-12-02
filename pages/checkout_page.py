@@ -10,7 +10,6 @@ class CheckoutPage:
     CHECKOUT_STEP_ONE_URL = "https://www.saucedemo.com/checkout-step-one.html"
     CHECKOUT_STEP_TWO_URL = "https://www.saucedemo.com/checkout-step-two.html"
     CHECKOUT_COMPLETE_URL = "https://www.saucedemo.com/checkout-complete.html"
-    INVENTORY_URL = "https://www.saucedemo.com/inventory.html"
 
     def __init__(self, page: Page) -> None:
         self.page = page
@@ -90,6 +89,10 @@ class CheckoutPage:
     def cancel_checkout(self) -> None:
         self.cancel_button.click()
         expect(self.page).to_have_url(self.INVENTORY_URL)
+
+    @property
+    def INVENTORY_URL(self) -> str:
+        return "https://www.saucedemo.com/inventory.html"
 
     def get_overview_product(self, product_name: str) -> Locator:
         item = self.cart_items.filter(
