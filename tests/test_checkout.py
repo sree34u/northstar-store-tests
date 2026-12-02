@@ -14,9 +14,11 @@ def get_products(product_names: list[str]) -> list[dict]:
 
 
 @pytest.fixture
-def checkout_page(cart_page):
-    """Start checkout using the existing authenticated cart fixture."""
-    checkout = CheckoutPage(cart_page.page)
+def checkout_page(inventory_page):
+    """Open the cart and start checkout from an authenticated inventory session."""
+    inventory_page.open_cart()
+
+    checkout = CheckoutPage(inventory_page.page)
     checkout.start_checkout()
 
     return checkout
