@@ -5,18 +5,6 @@ from test_data.products import PRODUCTS
 
 def get_products(product_names: list[str]) -> list[dict]:
 
-    products_by_name = {
-        product["name"]: product
-        for product in PRODUCTS
-    }
-
-    return [
-        products_by_name[name]
-        for name in product_names
-    ]
-
-def get_products(product_names: list[str]) -> list[dict]:
-
     return [product for product in PRODUCTS if product["name"] in product_names]
 
 def test_added_product_appears_in_cart(inventory_page):

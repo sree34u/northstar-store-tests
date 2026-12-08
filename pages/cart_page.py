@@ -4,6 +4,7 @@ class CartPage:
 
     CART_URL = "https://www.saucedemo.com/cart.html"
     INVENTORY_URL = "https://www.saucedemo.com/inventory.html"
+    CHECKOUT_INFO_URL = "https://www.saucedemo.com/checkout-step-one.html"
 
     def __init__(self, page: Page): 
         self.page = page
@@ -17,6 +18,7 @@ class CartPage:
         self.product_quantities = page.locator('[data-test="item-quantity"]')
         self.continue_shopping_button = page.locator('[data-test="continue-shopping"]')
         self.cart_badge = page.locator('[data-test="shopping-cart-badge"]')
+        self.checkout_btn = page.locator('[data-test="checkout"]')
 
     def wait_until_loaded(self) -> None:
         expect(self.page).to_have_url(self.CART_URL)
@@ -45,6 +47,7 @@ class CartPage:
 
     def remove_product(self, product_name: str, ) -> None:
         item = self.get_cart_item(product_name)
+        #scoped locator
         remove_button = item.get_by_role("button", name="Remove", )
         remove_button.click()
         expect(item, f"Product '{product_name}' should be removed", ).to_have_count(0)
@@ -65,3 +68,7 @@ class CartPage:
     def open_inventory(self) -> None:
         self.continue_shopping_button.click()
         expect(self.page).to_have_url(self.INVENTORY_URL)
+
+    def proceed_to_checkout(self) -> None:
+        self.checkout_btn.click()
+        expect(self.page).to_have_url(self.CHECKOUT_INFO_URL)
