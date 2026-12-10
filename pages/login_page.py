@@ -10,7 +10,7 @@ class LoginPage:
         self.error_message = page.locator("[data-test='error']")
 
     def open(self) -> None:
-        self.page.goto("https://www.saucedemo.com/")
+        self.page.goto("/")
 
     def login(self, username: str, password: str) -> None:
         self.username_input.fill(username)

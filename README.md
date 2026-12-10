@@ -77,6 +77,53 @@ pytest --collect-only -m regression
 pytest --collect-only -m e2e
 ```
 
+## Configuration Management
+
+Northstar supports environment-based application and test configuration.
+
+### Setup
+
+Create a local environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update the values in `.env` with your application URL and test credentials.
+
+### Configuration variables
+
+| Variable | Description | Default |
+|---|---|---|
+| BASE_URL | Application URL | Required |
+| SAUCE_USERNAME | Test account username | Required |
+| SAUCE_PASSWORD | Test account password | Required |
+| HEADLESS | Browser execution mode | true |
+| ACTION_TIMEOUT | Default action timeout (ms) | 10000 |
+| NAVIGATION_TIMEOUT | Navigation timeout (ms) | 30000 |
+| ASSERTION_TIMEOUT | Assertion timeout (ms) | 6000 |
+
+### Browser execution
+
+Headless execution:
+
+```env
+HEADLESS=true
+```
+
+Headed execution:
+
+```env
+HEADLESS=false
+```
+
+### Security
+
+- `.env` contains local credentials and must never be committed.
+- `.env.example` documents the required configuration without real secrets.
+- Required configuration is validated before tests execute.
+- Invalid timeout and boolean values result in configuration errors.
+
 ## Test Framework
 
 - Python

@@ -1,3 +1,5 @@
+import re
+
 from playwright.sync_api import expect
 from pages.login_page import LoginPage
 
@@ -7,7 +9,7 @@ def test_valid_user_can_login(page, login_page: LoginPage, sauce_username: str, 
     login_page.open()
     login_page.login(sauce_username, sauce_password)
 
-    expect(login_page.page).to_have_url("https://www.saucedemo.com/inventory.html")
+    expect(login_page.page).to_have_url( re.compile(r"/inventory\.html$"))
 
 def test_invalid_user_cannot_login(login_page: LoginPage,):
 

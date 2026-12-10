@@ -3,10 +3,10 @@ from decimal import Decimal
 from playwright.sync_api import Page, expect
 
 class CheckoutPage:
-    INVENTORY_URL = ("https://www.saucedemo.com/inventory.html")
-    CHECKOUT_INFO_URL = ("https://www.saucedemo.com/checkout-step-one.html")
-    CHECKOUT_OVERVIEW_URL = ("https://www.saucedemo.com/checkout-step-two.html")
-    CHECKOUT_COMPLETE_URL = ("https://www.saucedemo.com/checkout-complete.html")
+    INVENTORY_URL = re.compile(r"/inventory\.html$")
+    CHECKOUT_INFO_URL = re.compile(r"/checkout-step-one\.html$")
+    CHECKOUT_OVERVIEW_URL = re.compile(r"/checkout-step-two\.html$")
+    CHECKOUT_COMPLETE_URL = re.compile(r"/checkout-complete\.html$")
 
     def __init__(self, page: Page):
         self.page = page
