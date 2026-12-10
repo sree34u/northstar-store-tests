@@ -13,7 +13,12 @@ load_dotenv()
 
 expect.set_options(timeout=6_000)
 
-@pytest.fixture
+
+# --------------------------------------------------
+# Credentials
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
 def sauce_username() -> str:
     username = os.getenv("SAUCE_USERNAME")
 
@@ -23,7 +28,7 @@ def sauce_username() -> str:
     return username
 
 
-@pytest.fixture
+@pytest.fixture(scope="function")
 def sauce_password() -> str:
     password = os.getenv("SAUCE_PASSWORD")
 
@@ -32,35 +37,83 @@ def sauce_password() -> str:
 
     return password
 
-@pytest.fixture
+
+# --------------------------------------------------
+# Page objects
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
 def login_page(page: Page) -> LoginPage:
     return LoginPage(page)
 
-@pytest.fixture
-def inventory_page(login_page: LoginPage,  sauce_username: str, sauce_password: str, ) -> InventoryPage:
+
+# --------------------------------------------------
+# Authenticated inventory
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
+def inventory_page(
+    login_page: LoginPage,
+    sauce_username: str,
+    sauce_password: str,
+) -> InventoryPage:
+
+    # Start from the login page.
     login_page.open()
-    login_page.login(sauce_username, sauce_password)
+
+    # Authenticate exactly once.
+    login_page.login(
+        sauce_username,
+        sauce_password,
+    )
 
     inventory = InventoryPage(login_page.page)
+
+    # Verify successful navigation.
     inventory.wait_until_loaded()
+
+    # Verify that this test starts with an empty cart.
+    inventory.assert_cart_count(0)
 
     return inventory
 
-@pytest.fixture
-def product_details_page(inventory_page: InventoryPage, product: dict) -> ProductDetails:
+
+# --------------------------------------------------
+# Product details
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
+def product_details_page(
+    inventory_page: InventoryPage,
+    product: dict,
+) -> ProductDetails:
+
     inventory_page.open_product(product["name"])
-    
-    product_details = ProductDetails(inventory_page.page)
-    product_details.wait_until_loaded() 
-    
+
+    product_details = ProductDetails(
+        inventory_page.page
+    )
+
+    product_details.wait_until_loaded()
+
     return product_details
 
-@pytest.fixture
-def cart_page(inventory_page: InventoryPage) -> CartPage:
+
+# --------------------------------------------------
+# Cart
+# --------------------------------------------------
+
+@pytest.fixture(scope="function")
+def cart_page(
+    inventory_page: InventoryPage,
+) -> CartPage:
 
     inventory_page.open_cart()
 
-    cart = CartPage(inventory_page.page)
+    cart = CartPage(
+        inventory_page.page
+    )
+
     cart.wait_until_loaded()
 
     return cart
