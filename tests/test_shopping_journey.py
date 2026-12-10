@@ -1,4 +1,4 @@
-
+import pytest
 from decimal import Decimal, ROUND_HALF_UP
 
 from pages.cart_page import CartPage
@@ -50,14 +50,12 @@ def calculate_expected_tax(subtotal: Decimal) -> Decimal:
         rounding=ROUND_HALF_UP,
     )
 
-
 # --------------------------------------------------
 # End-to-end shopping journey
 # --------------------------------------------------
 
-def test_user_can_complete_end_to_end_shopping_journey(
-    inventory_page,
-):
+@pytest.mark.e2e
+def test_user_can_complete_end_to_end_shopping_journey(inventory_page, ):
     """
     Verify that a user can complete a shopping journey
     from login to order confirmation.
