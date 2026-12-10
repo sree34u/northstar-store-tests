@@ -35,6 +35,8 @@ def enter_valid_information(checkout: CheckoutPage) -> None:
 # Checkout information tests
 # --------------------------------------------------
 
+@pytest.mark.smoke
+@pytest.mark.e2e
 def test_valid_checkout_information_advances_to_overview(inventory_page, ):
     checkout = begin_checkout(inventory_page, ["Sauce Labs Backpack"],)
     enter_valid_information(checkout)
@@ -62,6 +64,8 @@ def test_valid_checkout_information_advances_to_overview(inventory_page, ):
             "Error: Postal Code is required",
         ),
                          ])
+
+@pytest.mark.regression
 def test_checkout_requires_all_information_fields(inventory_page, first_name, last_name, postal_code, expected_error, ):
     checkout = begin_checkout(inventory_page, ["Sauce Labs Backpack"], )
     checkout.fill_information(first_name, last_name, postal_code, )
@@ -72,6 +76,8 @@ def test_checkout_requires_all_information_fields(inventory_page, first_name, la
 # Checkout overview tests
 # --------------------------------------------------
 
+@pytest.mark.regression
+@pytest.mark.e2e
 def test_checkout_overview_displays_correct_products(inventory_page, ):
     product_names =  ["Sauce Labs Backpack", "Sauce Labs Bike Light", ]
     checkout = begin_checkout(inventory_page, product_names, )
@@ -87,6 +93,7 @@ def test_checkout_overview_displays_correct_products(inventory_page, ):
     assert [product["quantity"] for product in actual_products] == [1, 1]
     assert [product["price"] for product in actual_products] == [Decimal(str(product["price"])) for product in expected_products]
 
+@pytest.mark.regression
 def test_checkout_overview_displays_correct_price_calculations(inventory_page, ):
     product_names = [
         "Sauce Labs Backpack",
@@ -122,7 +129,8 @@ def test_checkout_overview_displays_correct_price_calculations(inventory_page, )
 # Order completion tests
 # --------------------------------------------------
 
-
+@pytest.mark.regression
+@pytest.mark.smoke
 def test_user_can_complete_checkout(inventory_page, ):
     checkout = begin_checkout(inventory_page, ["Sauce Labs Backpack"], )
     enter_valid_information(checkout)
@@ -132,6 +140,8 @@ def test_user_can_complete_checkout(inventory_page, ):
     checkout.wait_until_complete()
     checkout.assert_order_confirmation()
 
+@pytest.mark.regression
+@pytest.mark.e2e
 def test_user_can_return_to_inventory_after_checkout(inventory_page, ):
     checkout = begin_checkout(inventory_page, ["Sauce Labs Backpack"], )
     enter_valid_information(checkout)
