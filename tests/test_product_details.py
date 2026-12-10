@@ -1,3 +1,4 @@
+import re
 import pytest
 
 from playwright.sync_api import expect
@@ -40,5 +41,5 @@ def test_remove_product_from_cart(product, product_details_page):
 def test_return_to_products(product, product_details_page):
     product_details_page.go_back_to_products()
     expect(product_details_page.page).to_have_url(
-        "https://www.saucedemo.com/inventory.html"
+        re.compile(r"/inventory\.html$")
     )

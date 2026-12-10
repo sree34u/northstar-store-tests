@@ -2,7 +2,7 @@ from playwright.sync_api import Page, Locator, expect
 import re
 
 class InventoryPage:
-    INVENTORY_URL = "https://www.saucedemo.com/inventory.html"
+    INVENTORY_URL = re.compile(r"/inventory\.html$")
 
     def __init__(self, page: Page):
         self.page = page

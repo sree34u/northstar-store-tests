@@ -1,10 +1,11 @@
+import re
 from playwright.sync_api import Page, expect, Locator
 
 class CartPage:
 
-    CART_URL = "https://www.saucedemo.com/cart.html"
-    INVENTORY_URL = "https://www.saucedemo.com/inventory.html"
-    CHECKOUT_INFO_URL = "https://www.saucedemo.com/checkout-step-one.html"
+    CART_URL = re.compile(r"/cart\.html$")
+    INVENTORY_URL = re.compile(r"/inventory\.html$")
+    CHECKOUT_INFO_URL = re.compile(r"/checkout-step-one\.html$")
 
     def __init__(self, page: Page): 
         self.page = page
