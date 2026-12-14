@@ -1,211 +1,273 @@
-# Northstar Store — Test Automation Framework
+# Northstar Store — UI & API Test Automation Framework
 
 [![UI Tests CI](https://github.com/sree34u/northstar-store-tests/actions/workflows/ui-tests.yml/badge.svg?branch=main)](https://github.com/sree34u/northstar-store-tests/actions/workflows/ui-tests.yml)
 
-A Python-based test automation project demonstrating UI and REST API automation using Playwright and Pytest.
+A Python-based test automation project built with **Playwright and Pytest**, covering browser-based functional testing and REST API automation.
 
-The project combines a Page Object Model (POM) architecture for UI testing with a reusable API automation framework, backed by an independent FastAPI application and PostgreSQL database.
+Northstar demonstrates how I approach test automation: designing reusable test components, separating test logic from application interactions, validating positive and negative scenarios, managing test data, and integrating automated tests into CI.
 
-## Project Overview
+The project consists of two independently executable test suites:
 
-Northstar contains two independently executable automation suites:
+- **UI automation:** Tests the SauceDemo e-commerce application using Playwright and the Page Object Model.
+- **API automation:** Tests a separately developed FastAPI application using Playwright's `APIRequestContext`, with PostgreSQL-backed persistence.
 
-| Component | Technology | Purpose |
-|---|---|---|
-| UI Automation | Python, Playwright, Pytest | Browser-based functional testing |
-| API Automation | Playwright APIRequestContext, Pytest | REST API testing |
-| Test API | FastAPI, Pydantic | Self-controlled API testing target |
-| Database | PostgreSQL, SQLAlchemy | Persistent test application data |
-| Database Migrations | Alembic | Repeatable database schema management |
-| CI | GitHub Actions | Automated UI test execution |
+---
 
-## Test Architecture
+## What This Project Demonstrates
 
-### UI Automation
+| Capability | Implementation |
+|---|---|
+| Browser automation | Playwright |
+| Test framework | Pytest |
+| Framework architecture | Page Object Model (POM) |
+| API testing | Playwright APIRequestContext |
+| Reusable API client | Shared API client abstraction |
+| Test setup and teardown | Pytest fixtures |
+| Test isolation | Function-scoped browser and API resources |
+| Configuration | Environment variables and Python settings |
+| Backend application | FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Database migrations | Alembic |
+| Parallel execution | pytest-xdist |
+| Continuous integration | GitHub Actions |
 
-The UI automation framework uses the Page Object Model (POM) to separate page interactions and application-specific logic from test cases.
+## 1. UI Test Automation
 
-Key components:
-- Page Objects for reusable page interactions.
-- Pytest fixtures for browser, page and test configuration.
-- Environment-based configuration.
-- Pytest markers for test categorization.
-- GitHub Actions workflow for automated UI test execution.
+The UI automation suite uses [SauceDemo](https://www.saucedemo.com/) as its application under test.
 
-The existing SauceDemo application is the UI automation target.
+It follows the **Page Object Model (POM)** to keep browser interactions and page-specific behaviour separate from test cases.
 
-### API Automation
+### Implemented Test Areas
 
-The API automation framework uses a separate FastAPI application as its testing target.
+| Area | Test Coverage |
+|---|---|
+| Authentication | Login functionality |
+| Product catalogue | Product listing and catalogue validation |
+| Product details | Product information and product interactions |
+| Shopping cart | Adding, removing and validating cart items |
+| Checkout | Checkout flow and form validation |
+| Shopping journey | End-to-end shopping scenarios |
+| Test isolation | Validation of independent test execution |
 
-Key components:
-- Reusable Playwright `APIRequestContext`.
-- Shared API client for HTTP operations.
-- Pytest fixtures for request-context lifecycle.
-- Automated test-data creation and cleanup.
-- Positive and negative API test coverage.
-- PostgreSQL persistence through SQLAlchemy.
-- Alembic database migrations.
+### Framework Design
 
-The API backend is independent of the SauceDemo UI application.
+- Page Objects encapsulate page-specific locators and interactions.
+- Pytest fixtures manage page objects and common test prerequisites.
+- Session-scoped settings provide shared configuration.
+- Function-scoped Playwright pages provide test isolation.
+- Configurable browser behaviour and timeout settings support different execution environments.
+- Pytest markers support test categorisation.
 
-## API Backend
+**Explore the implementation:** [`pages/`](pages/) · [`tests/ui/`](tests/ui/) · [`conftest.py`](conftest.py)
 
-### Technology Stack
+## 2. API Test Automation
 
-- FastAPI
-- Python
-- Pydantic
-- PostgreSQL
-- SQLAlchemy
-- Alembic
+The API suite tests an independently developed FastAPI application.
 
-### Available Endpoints
+Instead of relying on an external API, I built a small backend specifically to provide a controllable testing environment with persistent data and predictable application behaviour.
+
+The test framework uses Playwright's `APIRequestContext` and a reusable API client.
+
+### API Functionality
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/health` | Health check |
 | POST | `/products/` | Create a product |
-| GET | `/products/` | List products |
-| GET | `/products/{product_id}` | Retrieve a product |
-| PATCH | `/products/{product_id}` | Update a product |
+| GET | `/products/` | Retrieve the product collection |
+| GET | `/products/{product_id}` | Retrieve an individual product |
+| PATCH | `/products/{product_id}` | Partially update a product |
 | DELETE | `/products/{product_id}` | Delete a product |
 
-Interactive API documentation is available at `/docs` when the backend is running.
+### API Test Coverage
 
-## Getting Started
+The current suite includes:
 
-### 1. Clone the repository
+- Health endpoint validation.
+- Product creation and response validation.
+- Product retrieval and listing.
+- Partial product updates.
+- Product deletion and subsequent retrieval validation.
+- Invalid and missing request data.
+- Negative scenarios involving malformed requests and nonexistent resources.
+- HTTP status-code and response validation.
+- Test-data creation and cleanup through API fixtures.
+
+### API Test Design
+
+- A shared API client provides reusable HTTP methods.
+- Pytest fixtures manage the API request-context lifecycle.
+- A product factory creates test data dynamically.
+- Created resources are tracked and cleaned up after test execution.
+- Tests validate API behaviour through HTTP responses rather than directly manipulating database records.
+
+**Explore the implementation:** [`api/`](api/) · [`tests/api/`](tests/api/) · [`backend/`](backend/)
+
+## 3. Independent FastAPI Backend
+
+The API backend is a separate application developed to support API automation.
+
+It uses:
+
+- **FastAPI** for REST API development.
+- **Pydantic** for request and response validation.
+- **SQLAlchemy** for database interaction.
+- **PostgreSQL** for persistent storage.
+- **Alembic** for database schema migrations.
+
+Interactive API documentation is available through FastAPI's Swagger UI at `/docs` when the backend is running.
+
+The backend is independent of SauceDemo. The UI and API suites therefore exercise different applications.
+
+## 4. Continuous Integration
+
+The project uses GitHub Actions to execute the UI automation suite.
+
+[![UI Tests CI](https://github.com/sree34u/northstar-store-tests/actions/workflows/ui-tests.yml/badge.svg?branch=main)](https://github.com/sree34u/northstar-store-tests/actions/workflows/ui-tests.yml)
+
+The current workflow:
+
+1. Triggers on pushes and pull requests targeting `main`.
+2. Checks out the repository.
+3. Sets up Python 3.12.
+4. Installs project dependencies.
+5. Installs Playwright Chromium and its system dependencies.
+6. Executes UI tests using four parallel workers.
+
+**Current CI scope:** The GitHub Actions workflow runs UI tests. API tests are currently executed locally against the separately running FastAPI backend.
+
+Workflow configuration: [`.github/workflows/ui-tests.yml`](.github/workflows/ui-tests.yml)
+
+## 5. Running the Tests Locally
+
+### Prerequisites
+
+- Python 3.12
+- PostgreSQL
+- Git
+
+### Clone the Repository
 
 ```bash
 git clone https://github.com/sree34u/northstar-store-tests.git
 cd northstar-store-tests
 ```
 
-### 2. Set up the Python environment
+### Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the project dependencies:
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 pip install -r backend/requirements.txt
 ```
 
-Install Playwright browsers if they are not already installed:
+Install the Chromium browser:
 
 ```bash
 playwright install chromium
 ```
 
-### 3. Configure environment variables
+### Configure Environment Variables
 
-Create your local environment file:
+Create a local environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Configure the required UI and API settings in `.env`.
-
-Do not commit `.env` or real credentials.
-
-### 4. Configure PostgreSQL
-
-Install and start PostgreSQL.
-
-Create a database and database user for the Northstar API. Configure the database connection string in `.env`.
+Configure the SauceDemo credentials and other required settings.
 
 Example configuration:
 
 ```env
+BASE_URL=https://www.saucedemo.com/
+
+SAUCE_USERNAME=your_username
+SAUCE_PASSWORD=your_password
+
+HEADLESS=true
+
+ACTION_TIMEOUT=10000
+NAVIGATION_TIMEOUT=30000
+ASSERTION_TIMEOUT=6000
+
 DATABASE_URL=postgresql+psycopg://northstar_user:your_password@localhost:5432/northstar_api
+
 API_BASE_URL=http://127.0.0.1:8000
 API_TIMEOUT=10000
 ```
 
-### 5. Initialize the database
+Do not commit `.env` or real credentials.
 
-Run the Alembic migration from the repository root:
+### Run UI Tests
+
+```bash
+pytest tests/ui/
+```
+
+Run UI tests in parallel:
+
+```bash
+pytest tests/ui/ -n 4
+```
+
+Run a specific test module:
+
+```bash
+pytest tests/ui/test_login.py
+pytest tests/ui/test_cart.py
+pytest tests/ui/test_checkout.py
+```
+
+### Run API Tests
+
+First, create a PostgreSQL database and configure the `DATABASE_URL` in `.env`.
+
+Apply database migrations:
 
 ```bash
 alembic -c backend/alembic.ini upgrade head
 ```
 
-### 6. Start the API backend
-
-Start the FastAPI application:
+Start the FastAPI backend:
 
 ```bash
 uvicorn backend.app.main:app --reload
 ```
 
-The API will be available at:
-
-- Health check: `http://127.0.0.1:8000/health`
-- Interactive documentation: `http://127.0.0.1:8000/docs`
-
-Keep the backend running in a separate terminal while executing API tests.
-
-## Test Execution
-
-### API Tests
-
-Run the complete API test suite:
+In a separate terminal, run:
 
 ```bash
-pytest tests/api/ -m api -v
+pytest tests/api/ -m api
 ```
 
-### UI Tests
+### Run All Tests
 
-Run UI tests independently:
-
-```bash
-pytest tests/ -m "not api" -v
-```
-
-### Complete Test Suite
-
-With the API backend running, execute:
+With PostgreSQL configured and the API backend running:
 
 ```bash
 pytest
 ```
 
-### Test Coverage
+## 6. Test Organisation
 
-The API test suite covers:
+The project uses custom Pytest markers to categorise tests.
 
-- Health endpoint validation.
-- Product creation and retrieval.
-- Product listing.
-- Partial product updates.
-- Product deletion.
-- HTTP status-code validation.
-- Response headers and payload validation.
-- Missing required fields.
-- Invalid request payloads.
-- Malformed JSON.
-- Nonexistent resource handling.
-- Test-data cleanup.
-
-## Pytest Test Profiles
-
-The project uses custom Pytest markers to organize test execution.
-
-| Marker | Description |
+| Marker | Purpose |
 |---|---|
-| `smoke` | Critical application functionality |
-| `regression` | Broader functional regression coverage |
-| `e2e` | End-to-end user journeys |
-| `api` | REST API automation tests |
+| `smoke` | Critical functionality |
+| `regression` | Regression test categorisation |
+| `e2e` | End-to-end test categorisation |
+| `api` | API automation tests |
 
-Run specific test groups:
+Examples:
 
 ```bash
 pytest -m smoke
@@ -214,76 +276,13 @@ pytest -m e2e
 pytest -m api
 ```
 
-Combine markers:
-
-```bash
-pytest -m "smoke and e2e"
-pytest -m "smoke or regression"
-pytest -m "not smoke"
-```
-
-Preview test collection:
+Preview collected tests:
 
 ```bash
 pytest --collect-only
-pytest --collect-only -m api
 ```
 
-List registered markers:
-
-```bash
-pytest --markers
-```
-
-## Configuration Management
-
-Northstar uses environment variables to manage application and test configuration.
-
-### UI Configuration
-
-| Variable | Description |
-|---|---|
-| `BASE_URL` | UI application URL |
-| `SAUCE_USERNAME` | SauceDemo test username |
-| `SAUCE_PASSWORD` | SauceDemo test password |
-| `HEADLESS` | Browser execution mode |
-| `ACTION_TIMEOUT` | Default action timeout |
-| `NAVIGATION_TIMEOUT` | Navigation timeout |
-| `ASSERTION_TIMEOUT` | Assertion timeout |
-
-### API Configuration
-
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `API_BASE_URL` | FastAPI application URL |
-| `API_TIMEOUT` | API request timeout in milliseconds |
-
-### Security Practices
-
-- Local credentials and secrets are stored in `.env`.
-- `.env` is excluded from version control.
-- `.env.example` documents the required configuration without exposing secrets.
-- Application and test configuration is environment-driven.
-
-## Continuous Integration
-
-Northstar uses GitHub Actions to automatically execute the UI automation suite.
-
-The current workflow:
-- Runs on pushes to `main`.
-- Runs on pull requests targeting `main`.
-- Provisions the Python environment.
-- Installs project dependencies.
-- Installs Playwright Chromium.
-- Executes the UI test suite.
-- Reports failures through GitHub Actions.
-
-Sensitive credentials are configured using GitHub Actions Secrets.
-
-**Current CI scope:** UI automation. API automation is currently executed independently against the locally running FastAPI backend.
-
-## Repository Structure
+## 7. Repository Structure
 
 ```text
 northstar-store-tests/
@@ -293,16 +292,14 @@ northstar-store-tests/
 │       └── ui-tests.yml
 │
 ├── api/
-│   ├── __init__.py
-│   ├── config.py
-│   └── client.py
+│   ├── client.py
+│   └── config.py
 │
 ├── backend/
 │   ├── alembic/
 │   ├── alembic.ini
 │   ├── app/
 │   │   ├── routers/
-│   │   ├── __init__.py
 │   │   ├── crud.py
 │   │   ├── database.py
 │   │   ├── main.py
@@ -311,14 +308,31 @@ northstar-store-tests/
 │   └── requirements.txt
 │
 ├── config/
+│   └── settings.py
+│
 ├── pages/
-├── test_data/
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── product_details_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
+│
 ├── tests/
-│   └── api/
-│       ├── conftest.py
-│       ├── test_health.py
-│       ├── test_products.py
-│       └── test_product_negative.py
+│   ├── api/
+│   │   ├── conftest.py
+│   │   ├── test_health.py
+│   │   ├── test_products.py
+│   │   └── test_product_negative.py
+│   │
+│   ├── config/
+│   └── ui/
+│       ├── test_login.py
+│       ├── test_product_catalog.py
+│       ├── test_product_details.py
+│       ├── test_cart.py
+│       ├── test_checkout.py
+│       ├── test_shopping_journey.py
+│       └── test_fixture_isolation.py
 │
 ├── tools/
 ├── conftest.py
@@ -328,18 +342,28 @@ northstar-store-tests/
 └── README.md
 ```
 
-## Technology Stack
+## 8. Technology Stack
 
-| Area | Technologies |
+| Category | Technologies |
 |---|---|
-| Programming Language | Python |
+| Language | Python |
 | UI Automation | Playwright |
 | API Automation | Playwright APIRequestContext |
 | Test Framework | Pytest |
-| API Development | FastAPI |
+| Test Parallelisation | pytest-xdist |
+| Backend | FastAPI |
 | Data Validation | Pydantic |
 | Database | PostgreSQL |
 | ORM | SQLAlchemy |
 | Migrations | Alembic |
-| Version Control | Git, GitHub |
-| CI/CD | GitHub Actions |
+| Configuration | python-dotenv, pydantic-settings |
+| Version Control | Git and GitHub |
+| CI | GitHub Actions |
+
+---
+
+## Project Status
+
+Northstar is an evolving test automation project. Its current focus is on strengthening the UI and API frameworks, expanding meaningful test coverage, improving execution reliability, and developing CI capabilities.
+
+The repository is intended to demonstrate practical SDET skills through implementation rather than a collection of isolated automation examples.
