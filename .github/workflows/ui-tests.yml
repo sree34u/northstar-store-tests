@@ -48,4 +48,4 @@ jobs:
         run: playwright install --with-deps chromium
 
       - name: Run UI tests
-        run: pytest -v
+        run: pytest tests/ui/ -n 4
