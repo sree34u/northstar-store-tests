@@ -124,6 +124,23 @@ HEADLESS=false
 - Required configuration is validated before tests execute.
 - Invalid timeout and boolean values result in configuration errors.
 
+## Continuous Integration
+
+Northstar uses GitHub Actions to automatically execute the
+Playwright UI automation suite.
+
+The workflow runs on:
+
+- Pull requests targeting main.
+- Pushes to main.
+
+The CI pipeline provisions Python, installs project dependencies,
+installs Playwright Chromium and executes the complete UI test suite.
+
+Sensitive credentials are managed through GitHub Actions Secrets.
+
+Failed tests cause the workflow to fail.
+
 ## Test Framework
 
 - Python
