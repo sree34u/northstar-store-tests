@@ -70,8 +70,3 @@ def product_factory(api_client):
 
         # 404 is acceptable if a test already deleted the product.
         assert response.status in (204, 404)
-
-@pytest.fixture(autouse=True)
-def configure_page_timeouts():
-    """Override the root UI fixture for API tests."""
-    pass

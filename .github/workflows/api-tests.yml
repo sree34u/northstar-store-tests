@@ -1,0 +1,79 @@
+name: Northstar UI Tests
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+    api-tests:
+        name: API Automation Tests
+        runs-on: ubuntu-latest
+
+        env:
+            DATABASE_URL: postgresql+psycopg://northstar_user:test_password@localhost:5432/northstar_api
+            API_BASE_URL: http://127.0.0.1:8000
+            API_TIMEOUT: "10000"
+
+        services:
+            postgres:
+                image: postgres:16
+                env:
+                    POSTGRES_USER: northstar_user
+                    POSTGRES_PASSWORD: test_password
+                    POSTGRES_DB: northstar_api
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd pg_isready
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 5
+        
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: "3.12"
+
+            - name: Install dependencies
+              run: |
+                  python -m pip install --upgrade pip
+                  pip install -r requirements.txt
+                  pip install -r backend/requirements.txt
+
+            - name: Run database migrations
+              run: alembic -c backend/alembic.ini upgrade head
+
+            - name: Start API server
+              run: |
+                  uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 &
+
+            - name: Wait for API
+              run: |
+                  for i in {1..30}; do
+                      if curl -sf http://127.0.0.1:8000/health; then
+                          echo "API is ready"
+                          exit 0
+                      fi
+                      echo "Waiting for API..."
+                      sleep 2
+                  done
+
+                  echo "API failed to start"
+                  exit 1
+
+            - name: Run API tests
+              run: pytest tests/api/ -m api
+
+              
