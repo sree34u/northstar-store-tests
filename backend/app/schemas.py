@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ProductCreate(BaseModel):
@@ -39,6 +39,13 @@ class ProductUpdate(BaseModel):
     )
 
     in_stock: bool | None = None
+
+    @field_validator("name", "price", "in_stock", mode="before")
+    @classmethod
+    def reject_null_values(cls, value):
+        if value is None:
+            raise ValueError("This field cannot be null")
+        return value
 
 
 class ProductResponse(BaseModel):

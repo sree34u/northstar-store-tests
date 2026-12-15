@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # Northstar Test Execution Benchmark
@@ -18,10 +17,10 @@ for n in "${WORKERS[@]}"; do
         echo "Running sequential tests..."
         
         # -n 0 explicitly disables pytest-xdist for sequential execution.
-        /usr/bin/time -f "Elapsed: %e seconds" pytest -q -n 0
+        /usr/bin/time -f "Elapsed: %e seconds" pytest -q tests/ui/ -n 0
     else
         echo "Running with $n workers..."
-        /usr/bin/time -f "Elapsed: %e seconds" pytest -q -n "$n"
+        /usr/bin/time -f "Elapsed: %e seconds" pytest -q tests/ui/ -n "$n"
     fi
 
     echo "-----------------------------------"

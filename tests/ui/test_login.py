@@ -3,8 +3,7 @@ import re
 from playwright.sync_api import expect
 from pages.login_page import LoginPage
 
-def test_valid_user_can_login(page, login_page: LoginPage, sauce_username: str, sauce_password: str,):
-    login_page = LoginPage(page)
+def test_valid_user_can_login(login_page: LoginPage, sauce_username: str, sauce_password: str,):
 
     login_page.open()
     login_page.login(sauce_username, sauce_password)
