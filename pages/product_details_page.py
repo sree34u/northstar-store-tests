@@ -2,7 +2,7 @@ import re
 from playwright.sync_api import Page, expect
 
 
-class ProductDetails:
+class ProductDetailsPage:
 
     def __init__(self, page: Page):
         self.page = page
@@ -16,7 +16,7 @@ class ProductDetails:
 
         # Cart
         self.add_to_cart_button = page.locator('[data-test="add-to-cart"]')
-        self.remove_cart_button = page.locator('[data-test="remove"]')
+        self.remove_from_cart_button = page.locator('[data-test="remove"]')
         self.cart_badge = page.locator('[data-test="shopping-cart-badge"]')
 
         # Navigation
@@ -49,14 +49,14 @@ class ProductDetails:
     def add_to_cart(self) -> None:
         self.add_to_cart_button.click()
 
-    def remove_cart(self) -> None:
-        self.remove_cart_button.click()
+    def remove_from_cart(self) -> None:
+        self.remove_from_cart_button.click()
 
-    def get_cart_count(self) -> int:
-        if self.cart_badge.count() == 0:
-            return 0
-        expect(self.cart_badge).to_be_visible()
-        return int(self.cart_badge.inner_text())
+    def assert_cart_count(self, expected_count: int) -> None:
+        if expected_count == 0:
+            expect(self.cart_badge).to_have_count(0)
+        else:
+            expect(self.cart_badge).to_have_text(str(expected_count))
 
     def go_back_to_products(self) -> None:
         self.back_to_products.click()

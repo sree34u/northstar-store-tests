@@ -1,24 +1,23 @@
 import pytest
 
 from api.client import APIClient
-from api.config import (
-    API_BASE_URL,
-    API_HEADERS,
-    API_TIMEOUT,
-)
+from api.config import load_api_settings
 
 @pytest.fixture(scope="function")
 def api_request_context(playwright):
 
+    settings = load_api_settings()
+
     request_context = playwright.request.new_context(
-        base_url=API_BASE_URL,
-        timeout=API_TIMEOUT,
-        extra_http_headers=API_HEADERS,
+        base_url=settings.base_url,
+        timeout=settings.timeout,
+        extra_http_headers=settings.headers,
     )
 
     yield request_context
 
     request_context.dispose()
+
 
 @pytest.fixture(scope="function")
 def api_client(api_request_context):

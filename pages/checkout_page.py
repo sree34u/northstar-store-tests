@@ -72,6 +72,7 @@ class CheckoutPage:
 
     def cancel_checkout(self) -> None:
         self.cancel_btn.click()
+        expect(self.page).to_have_url(self.INVENTORY_URL)
 
     # --------------------------------------------------
     # Checkout overview page

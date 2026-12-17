@@ -32,8 +32,8 @@ def test_add_product_to_cart(product, product_details_page):
 @PRODUCT_TEST_CASES
 def test_remove_product_from_cart(product, product_details_page):
     product_details_page.add_to_cart()
-    product_details_page.remove_cart()
-    expect(product_details_page.cart_badge).to_have_count(0)
+    product_details_page.remove_from_cart()
+    product_details_page.assert_cart_count(0)
 
 @pytest.mark.regression
 @pytest.mark.e2e

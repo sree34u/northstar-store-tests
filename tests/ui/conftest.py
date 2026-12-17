@@ -6,7 +6,7 @@ from playwright.sync_api import Page, expect
 from config.settings import load_settings
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
-from pages.product_details_page import ProductDetails
+from pages.product_details_page import ProductDetailsPage
 from pages.cart_page import CartPage
 
 
@@ -109,11 +109,11 @@ def inventory_page(
 def product_details_page(
     inventory_page: InventoryPage,
     product: dict,
-) -> ProductDetails:
+) -> ProductDetailsPage:
 
     inventory_page.open_product(product["name"])
 
-    product_details = ProductDetails(
+    product_details = ProductDetailsPage(
         inventory_page.page
     )
 

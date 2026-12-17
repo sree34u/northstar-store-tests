@@ -60,7 +60,8 @@ class CartPage:
             item = self.get_cart_item(product["name"])
             expect(item.locator('[data-test="inventory-item-name"]')).to_have_text(product["name"])
             expect(item.locator('[data-test="inventory-item-price"]')).to_have_text(f"${product['price']:.2f}")
-            expect(item.locator('[data-test="item-quantity"]')).to_have_text("1")
+            expected_quantity = product.get("quantity", 1)
+            expect(item.locator('[data-test="item-quantity"]')).to_have_text(str(expected_quantity))
 
     def assert_empty_cart(self) -> None:
         expect(self.cart_items,"Cart should contain no products",).to_have_count(0)

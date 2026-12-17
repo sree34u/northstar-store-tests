@@ -9,8 +9,14 @@ class LoginPage:
         self.login_button = page.get_by_role("button", name="Login")
         self.error_message = page.locator("[data-test='error']")
 
+    def wait_until_loaded(self) -> None:
+        expect(self.username_input).to_be_visible()
+        expect(self.password_input).to_be_visible()
+        expect(self.login_button).to_be_visible()
+
     def open(self) -> None:
         self.page.goto("/")
+        self.wait_until_loaded()
 
     def login(self, username: str, password: str) -> None:
         self.username_input.fill(username)
