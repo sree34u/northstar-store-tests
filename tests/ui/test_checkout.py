@@ -1,16 +1,10 @@
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 
 import pytest
 
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
-from test_data.products import PRODUCTS
-
-TAX_RATE = Decimal("0.08")
-
-def get_products(product_names: list[str]) -> list[dict]:
-    products_by_name = {product["name"]: product for product in PRODUCTS}
-    return [products_by_name[name] for name in product_names]
+from test_data.helpers import (calculate_expected_subtotal, calculate_expected_tax, get_products,)
 
 def begin_checkout(inventory_page, product_names: list[str], ) -> CheckoutPage:
     inventory_page.add_products_to_cart(product_names)
@@ -110,11 +104,10 @@ def test_checkout_overview_displays_correct_price_calculations(inventory_page, )
     checkout.wait_until_overview_loaded()
 
     expected_products = get_products(product_names)
-    expected_subtotal = sum(
-        (Decimal(str(product["price"])) for product in expected_products),
-        Decimal("0.00"),
-    )
-    expected_tax = (expected_subtotal*TAX_RATE).quantize(Decimal("0.01"),  rounding=ROUND_HALF_UP, )
+
+    expected_subtotal = calculate_expected_subtotal(expected_products)
+    expected_tax = calculate_expected_tax(expected_subtotal)
+
     expected_total = expected_subtotal + expected_tax
 
     actual_subtotal = checkout.get_item_subtotal()

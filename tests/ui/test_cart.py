@@ -1,10 +1,7 @@
 import pytest
 
 from pages.cart_page import CartPage
-from test_data.products import PRODUCTS
-
-def get_products(product_names: list[str]) -> list[dict]:
-    return [product for product in PRODUCTS if product["name"] in product_names]
+from test_data.helpers import get_products
 
 @pytest.mark.smoke
 @pytest.mark.e2e
