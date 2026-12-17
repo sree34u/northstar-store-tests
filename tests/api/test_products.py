@@ -1,8 +1,7 @@
-
 import pytest
 
+pytestmark = pytest.mark.api
 
-@pytest.mark.api
 @pytest.mark.smoke
 def test_create_product(product_factory):
 
@@ -22,7 +21,7 @@ def test_create_product(product_factory):
     assert product["in_stock"] is True
 
 
-@pytest.mark.api
+@pytest.mark.regression
 def test_get_product(api_client, product_factory):
 
     product = product_factory({
@@ -46,7 +45,7 @@ def test_get_product(api_client, product_factory):
     assert retrieved_product["name"] == "Read Test Product"
 
 
-@pytest.mark.api
+@pytest.mark.regression
 def test_list_products(api_client, product_factory):
 
     product = product_factory({
@@ -70,7 +69,7 @@ def test_list_products(api_client, product_factory):
     assert product["id"] in product_ids
 
 
-@pytest.mark.api
+@pytest.mark.regression
 def test_update_product(api_client, product_factory):
 
     product = product_factory({
@@ -96,7 +95,7 @@ def test_update_product(api_client, product_factory):
     assert updated_product["name"] == "Original Product"
 
 
-@pytest.mark.api
+@pytest.mark.regression
 def test_delete_product(api_client, product_factory):
 
     product = product_factory({

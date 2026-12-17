@@ -1,7 +1,8 @@
-
+import pytest
 from playwright.sync_api import expect
 from pages.cart_page import CartPage
 
+pytestmark = pytest.mark.regression
 
 def test_inventory_fixture_starts_with_empty_cart(
     inventory_page,

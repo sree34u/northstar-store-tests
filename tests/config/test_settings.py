@@ -1,8 +1,8 @@
-
 import pytest
 
 from config.settings import load_settings
 
+pytestmark = pytest.mark.unit
 
 def set_valid_environment(monkeypatch):
     monkeypatch.setenv(
